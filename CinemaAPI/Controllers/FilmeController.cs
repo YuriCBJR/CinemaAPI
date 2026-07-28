@@ -25,4 +25,26 @@ public class FilmeController : ControllerBase
 
         return Ok(filmes);
     }
+    [HttpPost]
+    public async Task<IActionResult> PostFilme([FromBody] CriarFilmeDto dto)
+    {
+        try
+        {
+            var filmeExiste = _context.Filmes.FirstOrDefault(f => f.Titulo == dto.Titulo);
+            if (filmeExiste == null)
+            {
+                _context.Add(dto);
+                _context.SaveChanges();
+                return Ok("Filme adicionado com sucesso!");
+            }
+            else
+            {
+                return BadRequest("Filme ja cadastrado");
+            }
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
 }
